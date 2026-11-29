@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<h2>Add Maintenance Record</h2>
+<p class="text-muted">Enter the details of your vehicle service.</p>
+
+<form action="/maintenance" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Service Type</label>
+        <select name="serviceType" class="form-select" required>
+            <option value="">Select service type</option>
+            <option>Oil Change</option>
+            <option>Tire Change</option>
+            <option>Repair</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mileage (km)</label>
+        <input type="number" name="mileage" class="form-control" min="0" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cost ($)</label>
+        <input type="number" name="cost" class="form-control" min="0" step="0.01" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Record</button>
+    <a href="/maintenance" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+<%- include('../partials/footer') %>

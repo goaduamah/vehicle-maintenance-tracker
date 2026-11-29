@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<h2>Edit Maintenance Record</h2>
+<p class="text-muted">Update the service information below.</p>
+
+<form action="/maintenance/<%= record._id %>/edit" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Service Type</label>
+        <select name="serviceType" class="form-select" required>
+            <option <%= record.serviceType === 'Oil Change' ? 'selected' : '' %>>Oil Change</option>
+            <option <%= record.serviceType === 'Tire Change' ? 'selected' : '' %>>Tire Change</option>
+            <option <%= record.serviceType === 'Repair' ? 'selected' : '' %>>Repair</option>
+            <option <%= record.serviceType === 'Other' ? 'selected' : '' %>>Other</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-control"
+            value="<%= new Date(record.date).toISOString().split('T')[0] %>" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mileage (km)</label>
+        <input type="number" name="mileage" class="form-control"
+            value="<%= record.mileage %>" min="0" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cost ($)</label>
+        <input type="number" name="cost" class="form-control"
+            value="<%= record.cost %>" min="0" step="0.01" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3" required><%= record.description %></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Record</button>
+    <a href="/maintenance" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+<%- include('../partials/footer') %>
