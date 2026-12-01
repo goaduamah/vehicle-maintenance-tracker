@@ -21,7 +21,7 @@ var app = express();
 
 // Set up login sessions using MongoDB
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const MongoStore = require('connect-mongo').MongoStore;
 const passport = require('./config/passport');
 
 // Configure session settings
