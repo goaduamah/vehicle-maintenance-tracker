@@ -3,6 +3,15 @@ const express = require('express');
 const router = express.Router();
 const Maintenance = require('../models/Maintenance');
 
+
+// Check if the user is logged in
+function requireLogin(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+    res.redirect('/auth/login');
+}
+
 // Get all maintenance records and display them on the dashboard
 router.get('/', async (req, res) => {
     try {
@@ -44,12 +53,12 @@ router.get('/', async (req, res) => {
 });
 
 // Display the form for adding a new maintenance record
-router.get('/new', (req, res) => {
+router.get('/new', requireLogin, (req, res) => {
     res.render('maintenance/new');
 });
 
 // Save a new maintenance record to MongoDB
-router.post('/', async (req, res) => {
+router.post('/', requireLogin, async (req, res) => {
     try {
         await Maintenance.create(req.body);
         res.redirect('/maintenance');
@@ -59,7 +68,7 @@ router.post('/', async (req, res) => {
 });
 
 // Find a record and display its information in the edit form
-router.get('/:id/edit', async (req, res) => {
+router.get('/:id/edit', requireLogin, async (req, res) => {
     try {
         const record = await Maintenance.findById(req.params.id);
         if (!record) return res.status(404).send('Record not found');
@@ -71,7 +80,7 @@ router.get('/:id/edit', async (req, res) => {
 });
 
 // Save the updated information for an existing record
-router.post('/:id/edit', async (req, res) => {
+router.post('/:id/edit', requireLogin, async (req, res) => {
     try {
         await Maintenance.findByIdAndUpdate(req.params.id, req.body);
         res.redirect('/maintenance');
@@ -81,7 +90,7 @@ router.post('/:id/edit', async (req, res) => {
 });
 
 // Delete a maintenance record from MongoDB
-router.post('/:id/delete', async (req, res) => {
+router.post('/:id/delete', requireLogin, async (req, res) => {
     try {
         await Maintenance.findByIdAndDelete(req.params.id);
         res.redirect('/maintenance');

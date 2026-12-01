@@ -15,8 +15,37 @@ var logger = require('morgan');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var maintenanceRouter = require('./routes/maintenance');
+var authRouter = require('./routes/auth');
 
 var app = express();
+
+// Set up login sessions using MongoDB
+const session = require('express-session');
+const MongoStore = require('connect-mongo');
+const passport = require('./config/passport');
+
+// Configure session settings
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+        mongoUrl: process.env.MONGO_URI
+    }),
+    cookie: {
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
+
+// Initialize Passport authentication
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make the logged-in user available in all EJS pages
+app.use((req, res, next) => {
+    res.locals.currentUser = req.user || null;
+    next();
+});
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -31,6 +60,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/maintenance', maintenanceRouter);
+app.use('/auth', authRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
